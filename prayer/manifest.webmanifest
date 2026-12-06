@@ -1,0 +1,19 @@
+{
+  "name": "PURE PRAYER · STUDIO.C 기도 앱",
+  "short_name": "PURE PRAYER",
+  "description": "매일 5분, 퓨어데이 친구들과 함께 드리는 기도. 앱을 닫아도 기도 시간에 불러 줘요.",
+  "id": "/SC_HP_001/prayer/app/",
+  "start_url": "/SC_HP_001/prayer/app/",
+  "scope": "/SC_HP_001/prayer/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F1",
+  "theme_color": "#1F4E5F",
+  "lang": "ko",
+  "categories": ["lifestyle", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
