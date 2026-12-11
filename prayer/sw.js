@@ -2,7 +2,7 @@
    화면(html)은 인터넷을 먼저 보고(새 버전을 받기 위해) 안 되면 저장본을 쓴다.
    그림·코드 파일은 저장본을 먼저 쓴다 (파일 이름에 내용 해시가 들어 있어 바뀌면 이름도 바뀐다).
    고친 뒤에는 VERSION 을 올린다. */
-const VERSION = 'pp-2026-12-07-1';
+const VERSION = 'pp-2026-12-11-1';
 const SHELL = ['./', './app/', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
