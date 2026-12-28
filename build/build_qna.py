@@ -8,6 +8,7 @@
 """
 import datetime as dt
 import html
+import json
 import re
 from pathlib import Path
 
@@ -19,6 +20,10 @@ BOOKNO = {b: i + 1 for i, b in enumerate(BOOKS)}
 # 긴 이름부터 (예레미야애가 > 예레미야, 요한일서 > 요한…)
 REF = re.compile(r"(" + "|".join(sorted(map(re.escape, BOOKS), key=len, reverse=True)) + r")\s?(\d+)(?:편|장)?\s?:\s?(\d+)")
 Q17 = dt.datetime(2026, 11, 5, 20, 0)
+
+
+_airno = Path(r"C:\Users\USER\Downloads\app\painter'sroom\STUDIO_C\03_시리즈\바이블캐스트톡_100\공개번호.json")
+AIRNO = {int(k): v for k, v in json.loads(_airno.read_text(encoding="utf-8")).items() if k.isdigit()} if _airno.exists() else {}
 
 
 def esc(s):
@@ -70,8 +75,10 @@ def parse(p: Path) -> dict:
     lines = raw.split("\n")
     m = re.match(r"\[바이블캐스트톡 Q\.(\d+)\]\s*(.+)", lines[0].strip())
     no, title = int(m.group(1)), m.group(2).strip()
+    src_no, no = no, AIRNO.get(no, no)   # 2026-12-29 원고 번호 → 공개 번호 (대표님 "넘버링 맞춰서")
     rest = lines[1:]
     intro = rest[0].strip() if rest and not rest[0].startswith("#") else ""
+    intro_out = intro.replace(f"{src_no}번째 질문", f"{no}번째 질문")
     rest = rest[1:] if intro else rest
     # 본문 = 첫 ## 부터 ▶ 줄 앞까지. ▶ 줄·해시태그·'댓글' 안내는 페이지 아래에서 따로
     body, tail = [], []
@@ -79,7 +86,7 @@ def parse(p: Path) -> dict:
         (tail if ln.strip().startswith(("▶", "◀", "💬", "#", "성경 본문은")) and not ln.startswith("## ") else body).append(ln)
     short = next((l.strip()[2:] for l in body if l.strip().startswith("> ")), "")
     shorts_url = next((re.search(r"https://youtube\.com/shorts/[\w-]{11}", l).group(0) for l in tail if "쇼츠 보기" in l and "youtube.com/shorts/" in l), None)
-    return dict(no=no, title=title, intro=intro, body="\n".join(body), short=short, shorts=shorts_url, file=p.name)
+    return dict(no=no, title=title, intro=intro_out, body="\n".join(body), short=short, shorts=shorts_url, file=p.name)
 
 
 HEAD = """<!doctype html>
